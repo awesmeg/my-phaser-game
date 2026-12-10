@@ -1,10 +1,16 @@
 import { MainGame } from "./scenes/mainGame";
+import { GameOver } from "./scenes/gameOver";
 import { AUTO, Game, Scale, Types } from "phaser";
+import { GameUi } from "./scenes/game-ui";
+import { PreLoader } from "./scenes/pre-loader";
+import { Level02 } from "./scenes/level-02";
+import { Victory } from "./scenes/victory";
+import { Level03 } from "./scenes/level-03";
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
 const config: Types.Core.GameConfig = {
-  type: AUTO, // most perfmoring engine~
+  type: AUTO, // most performant engine
   width: 800,
   height: 600,
   parent: "game-container",
@@ -16,11 +22,11 @@ const config: Types.Core.GameConfig = {
   physics: {
     default: "arcade",
     arcade: {
-      gravity: { x: 0, y: 500 },
+      gravity: { x: 0, y: 300 },
       debug: true,
     },
   },
-  scene: [MainGame],
+  scene: [PreLoader, MainGame, GameOver, Level02, Level03, GameUi, Victory],
 };
 
 const StartGame = (parent: string) => {
