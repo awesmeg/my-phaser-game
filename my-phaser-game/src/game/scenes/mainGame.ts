@@ -10,6 +10,9 @@ export class MainGame extends BaseLevel {
   }
 
   create() {
+    this.lives = 3;
+    let iframe = 32;
+
     this.add.image(400, 300, "sky");
 
     this.platforms = this.physics.add.staticGroup();
@@ -21,18 +24,18 @@ export class MainGame extends BaseLevel {
 
     this.stars = this.physics.add.group({
       key: "star",
-      repeat: 0,
-      setXY: { x: 222, y: 0, stepX: 70 },
+      repeat: 2,
+      setXY: { x: 322, y: 0, stepX: 70 },
     });
 
     for (const star of this.stars.getChildren()) {
-      star.setBounceY(Math.FloatBetween(0.4, 0.8));
+      star.setBounceY(Math.FloatBetween(0.1, 0.3));
     }
     this.enemies = this.physics.add.group();
     this.enemies = this.physics.add.group();
-    this.spawnSaw();
-    this.spawnSpike(600, 531);
-    this.player = new Player(this, 400, 400);
+    this.spawnSpike(500,532);
+    this.spawnSpike(300,532);
+    this.player = new Player(this, 400, 450);
     this.setupColliders();
     this.scene.launch("GameUi");
   }

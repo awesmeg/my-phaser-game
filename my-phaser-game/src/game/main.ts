@@ -6,6 +6,8 @@ import { PreLoader } from "./scenes/pre-loader";
 import { Level02 } from "./scenes/level-02";
 import { Victory } from "./scenes/victory";
 import { Level03 } from "./scenes/level-03";
+import { Level04 } from "./scenes/level-04";
+import { Level05 } from "./scenes/level-05";
 
 // Find out more information about the Game Config at:
 // https://docs.phaser.io/api-documentation/typedef/types-core#gameconfig
@@ -22,11 +24,21 @@ const config: Types.Core.GameConfig = {
   physics: {
     default: "arcade",
     arcade: {
-      gravity: { x: 0, y: 300 },
+      gravity: { x: 0, y: 800 },
       debug: true,
     },
   },
-  scene: [PreLoader, MainGame, GameOver, Level02, Level03, GameUi, Victory],
+  scene: [
+    PreLoader,
+    MainGame,
+    GameOver,
+    Level02,
+    Level03,
+    Level04,
+    Level05,
+    GameUi,
+    Victory,
+  ],
 };
 
 const StartGame = (parent: string) => {

@@ -13,6 +13,8 @@ export class Player extends Physics.Arcade.Sprite {
 
     this.setBounce(0);
     this.setCollideWorldBounds(true);
+    this.body?.setSize(20, 35);
+    this.body?.setOffset(5, 13);
 
     // hooks into scenes update
     scene.events.on(Scenes.Events.UPDATE, this.updatePlayer, this);
@@ -37,7 +39,7 @@ export class Player extends Physics.Arcade.Sprite {
     }
 
     if (up.isDown && this.body!.touching.down) {
-      this.setVelocityY(-330);
+      this.setVelocityY(-530);
     }
   }
 }

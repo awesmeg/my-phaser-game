@@ -10,6 +10,7 @@ export class BaseLevel extends Scene {
   nextLevel: string;
   isGameOver: boolean = false;
   cursors: any;
+  lives: any;
 
   setupColliders() {
     this.physics.add.collider(this.player, this.platforms);
@@ -53,16 +54,15 @@ export class BaseLevel extends Scene {
     saw
       .setScale(0.25)
       .setCollideWorldBounds(true)
-      .setVelocityX(Math.Between(-300, 300))
-      .setVelocityY(Math.Between(-300, 300))
+      .setVelocityX(Math.Between(0, 0))
+      .setVelocityY(Math.Between(-500, 500))
       .setBounce(1);
 
     saw.body.setAllowGravity(false);
   }
   spawnSpike(x: number, y: number): void {
     const spikes = this.enemies.create(x, y, "blocks", "spikes");
-    spikes
-      .setScale(0.25)
+    spikes.setScale(0.25);
     spikes.body.setAllowGravity(false);
   }
 }

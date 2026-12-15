@@ -1,7 +1,7 @@
 import { levels } from "../utils/constants";
 import { Player } from "../entities/players";
 import { BaseLevel } from "./base-level";
-import { Math } from "phaser"
+import { Math } from "phaser";
 
 export class Level02 extends BaseLevel {
   constructor() {
@@ -18,23 +18,23 @@ export class Level02 extends BaseLevel {
 
     // other platforms
     this.platforms.create(400, 400, "ground");
-    
+
     this.platforms.create(800, 250, "ground");
 
     this.stars = this.physics.add.group({
       key: "star",
-      repeat: 0,
-      setXY: { x: 12, y: 0, stepX: 70 },
+      repeat: 2,
+      setXY: { x: 788, y: 0, stepX: -70 },
     });
 
     for (const star of this.stars.getChildren()) {
-      star.setBounceY(Math.FloatBetween(0.4, 0.8));
+      star.setBounceY(Math.FloatBetween(0.1, 0.3));
     }
 
     this.enemies = this.physics.add.group();
     this.spawnSaw();
     this.player = new Player(this, 400, 400);
-    this.setupColliders()
+    this.setupColliders();
     this.scene.launch("GameUi");
   }
 
