@@ -39,6 +39,8 @@ export class Level04 extends BaseLevel {
     this.setupColliders();
     this.scene.launch("GameUi");
 
+    this.spawnSaw(630, 50, 0, 0, 400, 400);
+
     this.spawnSpike(708, 443.5);
     this.spawnSpike(700, 443.5);
     this.spawnSpike(670, 443.5);

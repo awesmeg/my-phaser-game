@@ -49,13 +49,13 @@ export class BaseLevel extends Scene {
     this.isGameOver = true;
   }
 
-  spawnSaw(): void {
-    const saw = this.enemies.create(400, 200, "blocks", "saw");
+  spawnSaw(x: number, y: number, x2: number, x3: number, y2: number, y3: number,): void {
+    const saw = this.enemies.create(x, y, "blocks", "saw");
     saw
       .setScale(0.25)
       .setCollideWorldBounds(true)
-      .setVelocityX(Math.Between(0, 0))
-      .setVelocityY(Math.Between(-500, 500))
+      .setVelocityX(Math.Between(x2, x3))
+      .setVelocityY(Math.Between(y2, y3))
       .setBounce(1);
 
     saw.body.setAllowGravity(false);

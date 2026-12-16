@@ -31,9 +31,9 @@ export class Level05 extends BaseLevel {
     }
     this.enemies = this.physics.add.group();
     this.enemies = this.physics.add.group();
-    this.spawnSaw();
-    this.spawnSaw();
-    this.spawnSaw();
+    this.spawnSaw(400,400,0,0, 500,500);
+    this.spawnSaw(400,400,-300,-300, -300,-300);
+    this.spawnSaw(400,400,200,200,200,200);
     this.player = new Player(this, 100, 250);
     this.setupColliders();
     this.scene.launch("GameUi");
