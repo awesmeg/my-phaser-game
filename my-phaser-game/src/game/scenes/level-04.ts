@@ -3,6 +3,14 @@ import { Player } from "../entities/players";
 import { BaseLevel } from "./base-level";
 import { Math } from "phaser";
 
+
+// tips for beating the level:
+// stay around the edge of the top platform and jump after it bounces off the roof
+// repeat for the other platform
+// then jump on the edge of the platform to get past the spikes and onto the rightmost platform
+// carefully fall onto the bottom platform and get the star
+
+
 export class Level04 extends BaseLevel {
   constructor() {
     super(levels.level04);

@@ -3,6 +3,11 @@ import { Player } from "../entities/players";
 import { BaseLevel } from "./base-level";
 import { Math } from "phaser";
 
+
+// tips for beating the level:
+// hold jump to bounce off a star
+// 
+
 export class Level05 extends BaseLevel {
   constructor() {
     super(levels.level05);
